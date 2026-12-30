@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+
+    <!-- 深色圆角底板 -->
+    <path
+        android:fillColor="#0B111C"
+        android:pathData="M14,2H94A12,12 0 0,1 106,14V94A12,12 0 0,1 94,106H14A12,12 0 0,1 2,94V14A12,12 0 0,1 14,2Z" />
+
+    <!-- 地雷外圈光芒 -->
+    <path
+        android:strokeColor="#DDE6F5"
+        android:strokeWidth="3.5"
+        android:strokeLineCap="round"
+        android:pathData="M54,22L54,30 M54,78L54,86 M22,54L30,54 M78,54L86,54 M31,31L37,37 M71,71L77,77 M77,31L71,37 M37,71L31,77" />
+
+    <!-- 地雷主体 -->
+    <path
+        android:fillColor="#162235"
+        android:strokeColor="#E8EEF8"
+        android:strokeWidth="3"
+        android:pathData="M54,30A24,24 0,1 1,53.9 30Z" />
+
+    <!-- 高光 -->
+    <path
+        android:fillColor="#7086A1"
+        android:pathData="M48,44A5,5 0,1 1,47.9 44Z" />
+
+    <!-- 红色小旗 -->
+    <path
+        android:strokeColor="#F2C14E"
+        android:strokeWidth="3"
+        android:strokeLineCap="round"
+        android:pathData="M82,19L82,43" />
+    <path
+        android:fillColor="#F04A5A"
+        android:pathData="M82,19L97,25L82,31Z" />
+</vector>
