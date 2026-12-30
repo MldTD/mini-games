@@ -3,33 +3,33 @@ name: Import tetris.py
 on:
   push:
     branches: [main]
-    paths:
-      - .github/workflows/import-tetris.yml
+  workflow_dispatch:
 
 permissions:
   contents: write
 
 jobs:
-  import:
+  import-tetris:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-        with:
-          token: ${{ secrets.GITHUB_TOKEN }}
 
-      - name: Download exact Tetris source
+      - name: Download original source
         run: |
+          set -euo pipefail
           curl -fL --retry 3 --retry-delay 2 -o tetris.py "https://aka.doubaocdn.com/s/499Z8IhByV"
+          sha256sum tetris.py
           python3 -m py_compile tetris.py
 
-      - name: Commit source if changed
+      - name: Commit source
         run: |
+          set -euo pipefail
           git config user.name "MldTD"
           git config user.email "2027995762@qq.com"
           git add tetris.py
           if git diff --cached --quiet; then
-            echo "tetris.py already exists and matches."
+            echo "tetris.py already exists and is unchanged."
           else
-            git commit -m "feat: 添加终端俄罗斯方块主程序"
-            git push origin main
+            git commit -m "feat: 添加纯标准库终端俄罗斯方块"
+            git push
           fi
