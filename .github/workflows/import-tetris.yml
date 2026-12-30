@@ -1,0 +1,35 @@
+name: Import tetris.py
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - .github/workflows/import-tetris.yml
+
+permissions:
+  contents: write
+
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          token: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Download exact Tetris source
+        run: |
+          curl -fL --retry 3 --retry-delay 2 -o tetris.py "https://aka.doubaocdn.com/s/499Z8IhByV"
+          python3 -m py_compile tetris.py
+
+      - name: Commit source if changed
+        run: |
+          git config user.name "MldTD"
+          git config user.email "2027995762@qq.com"
+          git add tetris.py
+          if git diff --cached --quiet; then
+            echo "tetris.py already exists and matches."
+          else
+            git commit -m "feat: 添加终端俄罗斯方块主程序"
+            git push origin main
+          fi
